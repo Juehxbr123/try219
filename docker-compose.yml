@@ -1,0 +1,30 @@
+version: '3.9'
+services:
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: chel3d
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  app:
+    build: ./backend
+    restart: always
+    environment:
+      DATABASE_URL: mysql+pymysql://root:root@db:3306/chel3d
+      JWT_SECRET: supersecret
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: admin123
+      BOT_TOKEN: ${BOT_TOKEN}
+      MANAGER_CHAT_ID: 5288005751
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+
+volumes:
+  mysql_data:
